@@ -1,0 +1,14 @@
+# syntax=docker/sandbox-kit:3
+#
+# Workshop workload kit: OpenCode on plain Ubuntu.
+# The Dockerfile builds the image. Everything else (sference, httpbin.org,
+# mounts) comes from the mixins from step 05.
+schemaVersion: "3"
+kind: workload
+displayName: SBX workshop (OpenCode on Ubuntu)
+description: OpenCode on plain Ubuntu
+version: "1.0.0"
+
+capabilities:
+  # sbx launches the image's ENTRYPOINT (opencode) as the agent.
+  - type: com.docker.sandbox/sbx@1

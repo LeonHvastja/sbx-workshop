@@ -1,0 +1,23 @@
+# syntax=docker/sandbox-kit:3
+#
+# Mounts mixin: the extra mounts from step 02, declared in a kit.
+# No Dockerfile, no files. Each host-mount@1 names only the path INSIDE the
+# sandbox. Pick the host folder with `--mount HOST:PATH` when you create the
+# sandbox; without it, sbx uses a host folder it manages itself.
+# Kit mounts are always read-write: a kit can't declare a read-only mount.
+schemaVersion: "3"
+kind: mixin
+displayName: Workshop mounts
+description: Scratch space and shared team docs from the host
+version: "1.0.0"
+
+capabilities:
+  - type: com.docker.sandbox/host-mount@1
+    description: Scratch space
+    config:
+      path: /workshop/scratch
+
+  - type: com.docker.sandbox/host-mount@1
+    description: Shared team docs
+    config:
+      path: /workshop/docs

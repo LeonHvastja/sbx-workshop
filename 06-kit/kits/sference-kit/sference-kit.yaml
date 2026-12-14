@@ -1,0 +1,32 @@
+# syntax=docker/sandbox-kit:3
+#
+# sference mixin: everything OpenCode needs to use sference.
+#   network -> allow api.sference.com          (step 03 by hand)
+#   secret  -> credential@1 "sference"         (step 04 by hand)
+#   config  -> opencode.jsonc, from the Dockerfile (step 03 copied it by hand)
+schemaVersion: "3"
+kind: mixin
+displayName: sference for OpenCode
+description: sference network rule, API key and OpenCode provider config
+version: "1.0.0"
+
+capabilities:
+  - type: com.docker.sandbox/network-policy@1
+    config:
+      runtime:
+        allow:
+          - api.sference.com
+
+  # Store the key with `sbx secret set sference --sandbox <name>`. The proxy
+  # sets the Authorization header on requests to api.sference.com.
+  # SFERENCE_API_KEY in the sandbox is a sentinel, which opencode.jsonc reads.
+  - type: com.docker.sandbox/credential@1
+    description: Shared sference API key for the workshop
+    config:
+      service: sference
+      phase: runtime
+      apiKey:
+        name: SFERENCE_API_KEY
+        proxyManaged: true
+        inject:
+          - {domain: api.sference.com, header: Authorization, format: "Bearer %s"}

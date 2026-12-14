@@ -1,0 +1,56 @@
+# Step 07: everything from steps 01-06 in one file.
+# Run from 07-sbxenv/:  sbx env plan  ->  sbx env run
+# Relative paths resolve from this file's directory.
+schemaVersion: "1"
+name: ws-env
+agent: workshop-kit                 # agent name of the local workload kit (its directory name)
+
+# Primary workspace: your project. EDIT THIS ONE LINE (absolute path).
+workspace: ../testing_dir
+
+kits:
+  - source: ./kits/workshop-kit     # workload (step 06)
+  - source: ./kits/sference-kit     # mixin (step 05)
+  - source: ./kits/httpbin-kit      # mixin (step 05)
+  - source: ./kits/mounts-kit       # mixin (step 05)
+
+# Host side of mounts-kit's host-mount@1 entries (replaces --mount).
+# The KIT fixes the sandbox path (key must match it); this file fixes the
+# host folder. Kit mounts are always read-write.
+# /workshop/scratch is left out on purpose: sbx manages its host folder,
+# one per kit source directory (so not the one from step 05 or 06).
+mounts:
+  /workshop/docs: ./shared-docs
+
+# Extra folders YOU choose to share (like step 02's extra path args).
+# Unlike kit mounts, these can be read-only.
+additionalWorkspaces:
+  - path: ./kits                    # read-only: the agent can read the kit sources, not change them
+    target: /workshop/kits
+    readOnly: true
+
+# Values for the kit-declared services (stored at sandbox scope, removed
+# with the sandbox). sbx expands nothing here, but the host shell running
+# `command` does, so export SFERENCE_API_KEY before `sbx env run`.
+# snapshot: resolve once at creation.
+secrets:
+  sference:
+    command: printf '%s' "$SFERENCE_API_KEY"
+    snapshot: true
+  httpbin:
+    command: printf '%s' workshop-dummy-token-123
+    snapshot: true
+
+# Pre-approve where each credential may be sent (no prompt on first run).
+bindings:
+  sference:
+    apiKey:
+      domains: [api.sference.com]
+  httpbin:
+    apiKey:
+      domains: [httpbin.org]
+
+# Resource limits: small on purpose. Changing these needs `sbx env rm` + recreate.
+sandboxOptions:
+  cpus: 2
+  memory: 2g

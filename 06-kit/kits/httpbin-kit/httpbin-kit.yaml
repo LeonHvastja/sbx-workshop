@@ -1,0 +1,32 @@
+# syntax=docker/sandbox-kit:3
+#
+# httpbin mixin: no Dockerfile, no files. Only two capabilities:
+#   network -> allow httpbin.org
+#   secret  -> credential@1 "httpbin", sent as a Bearer token to httpbin.org
+# Add it to any v3 workload with `--kit ./kits/httpbin-kit`.
+schemaVersion: "3"
+kind: mixin
+displayName: httpbin.org access
+description: Opens httpbin.org and injects the workshop token
+version: "1.0.0"
+
+capabilities:
+  - type: com.docker.sandbox/network-policy@1
+    config:
+      runtime:
+        allow:
+          - httpbin.org
+
+  # Store the value on the host with `sbx secret set httpbin`. The proxy sets
+  # the Authorization header on requests to httpbin.org. HTTPBIN_TOKEN inside
+  # the sandbox is only a sentinel.
+  - type: com.docker.sandbox/credential@1
+    description: Workshop token for httpbin.org
+    config:
+      service: httpbin
+      phase: runtime
+      apiKey:
+        name: HTTPBIN_TOKEN
+        proxyManaged: true
+        inject:
+          - {domain: httpbin.org, header: Authorization, format: "Bearer %s"}

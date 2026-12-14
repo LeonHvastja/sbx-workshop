@@ -1,0 +1,12 @@
+# IDE
+.idea/
+
+# Files the sandbox writes into scratch/ during the workshop
+*/scratch/*
+!*/scratch/.gitkeep
+
+# Local argument files with your own paths
+*.local.args
+testing_dir
+# Personal Claude Code instructions (not shared)
+CLAUDE.md
