@@ -1,7 +1,5 @@
 # Docker Sandboxes (sbx) workshop
 
-Slides and other material are saved to https://drive.google.com/drive/folders/1jKkV0O4wpRwGNTiKxRK90TQl2OmTbEXB
-
 Hands-on workshop for [Docker Sandboxes](https://docs.docker.com/ai/sandboxes/):
 run coding agents in microVM sandboxes, then add network rules, mounts,
 secrets, kits and environment files step by step.
